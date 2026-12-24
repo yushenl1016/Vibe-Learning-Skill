@@ -1,0 +1,109 @@
+<figure id="vl-paris" data-month="0" lang="zh-TW" aria-labelledby="vl-paris-title">
+  <style>
+    #vl-paris {
+      --court:var(--viz-series-1,#3b72c6); --city:var(--viz-series-2,#b66228);
+      --quiet:color-mix(in srgb,currentColor 75%,transparent);
+      --rule:color-mix(in srgb,currentColor 23%,transparent);
+      margin:0; min-width:0; container-type:inline-size; line-height:1.5;
+    }
+    #vl-paris figcaption { text-wrap:balance }
+    #vl-paris .paris-lanes { display:grid; grid-template-columns:1fr 1fr; gap:1rem; text-align:center; margin-top:1rem }
+    #vl-paris .paris-court { --tone:var(--court) }
+    #vl-paris .paris-city { --tone:var(--city) }
+    #vl-paris .paris-lanes section { display:grid; grid-template-rows:auto auto auto 1fr; align-items:start; min-width:0 }
+    #vl-paris .paris-lanes svg { display:block; width:min(6.5rem,100%); margin:0 auto .4rem; stroke-linejoin:round; stroke-linecap:round }
+    #vl-paris .paris-lanes b { font-size:1.05em; font-weight:600 }
+    #vl-paris .paris-lanes small { font-size:.88em; color:var(--quiet); margin:.15rem auto .65rem; text-wrap:balance }
+    #vl-paris .paris-cause { background:color-mix(in srgb,var(--tone) 10%,transparent); padding:.55rem .35rem;
+      align-self:stretch; border-radius:.6rem; display:grid; align-content:center; text-wrap:balance }
+    #vl-paris .paris-cause::before { content:"↓"; color:var(--tone); font-size:1.25rem; line-height:1.05; margin-bottom:.25rem }
+    #vl-paris .paris-merge { height:2.3rem; display:block; width:100%; overflow:visible }
+    #vl-paris .paris-merge path { fill:none; stroke-width:2; vector-effect:non-scaling-stroke }
+    #vl-paris .paris-city-line { stroke:var(--city) }
+    #vl-paris .paris-court-line { stroke:var(--court) }
+    #vl-paris .paris-event { text-align:center; min-height:5.3rem; display:grid; align-items:center; text-wrap:balance }
+    #vl-paris .paris-event strong { display:block; font-size:1.1em; margin-bottom:.25rem }
+    #vl-paris .paris-nav { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; align-items:center; margin-top:.7rem; padding-top:.8rem; border-top:1px solid var(--rule) }
+    #vl-paris [data-at] { display:none }
+    #vl-paris[data-month="0"] [data-at="0"], #vl-paris[data-month="1"] [data-at="1"], #vl-paris[data-month="2"] [data-at="2"] { display:revert }
+    #vl-paris:not([data-month="2"]) .paris-city-line { stroke-dasharray:4 5; opacity:.55 }
+    #vl-paris .paris-note { text-align:center; color:var(--quiet); font-size:.85em }
+    @container (max-width:410px) {
+      #vl-paris .paris-lanes { gap:.5rem }
+      #vl-paris .paris-cause { font-size:.92em }
+      #vl-paris .paris-event { min-height:7rem }
+    }
+  </style>
+  <figcaption id="vl-paris-title"><strong>1789 年，王室的債務如何牽動巴黎街頭？</strong></figcaption>
+  <div class="paris-lanes">
+    <section class="paris-court">
+      <svg viewBox="0 0 104 74" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1">
+        <circle cx="52" cy="37" r="36" stroke="none" fill="color-mix(in srgb,var(--court) 12%,transparent)"/>
+        <path d="M17 26 52 8l35 18Zm0 34h70M10 66h84M23 32h58M23 54h58"/>
+        <path d="M29 32v22m6-22v22m14-22v22m6-22v22m14-22v22m6-22v22" stroke="var(--court)"/>
+        <circle cx="52" cy="19" r="3" stroke="var(--court)"/>
+      </svg>
+      <b>王室財政吃緊</b><small>戰爭留下大筆債務</small>
+      <div class="paris-cause">
+        <span data-at="0">稅制改革受阻<br>國王召開三級會議</span>
+        <span data-at="1">各等級如何表決？<br>平民代表爭取發言權</span>
+        <span data-at="2">軍隊在巴黎附近集結<br>民眾擔心遭到鎮壓</span>
+      </div>
+    </section>
+    <section class="paris-city">
+      <svg viewBox="0 0 104 74" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1">
+        <circle cx="52" cy="37" r="36" stroke="none" fill="color-mix(in srgb,var(--city) 12%,transparent)"/>
+        <path d="M12 49C7 40 19 25 39 22c18-4 43-2 51 12 8 15-4 23-20 23H33c-10 0-18-1-21-8Zm0 0c22 1 65 2 80-8"/>
+        <path d="M32 25q-4 8 7 14m9-18q-5 9 6 15m10-15q-4 7 7 12M21 63h62" stroke="var(--city)"/>
+      </svg>
+      <b>巴黎民生困難</b><small>歉收推高麵包價格</small>
+      <div class="paris-cause">
+        <span data-at="0">食物開支增加<br>家庭生計受壓</span>
+        <span data-at="1">麵包依舊昂貴<br>民眾期盼局勢改變</span>
+        <span data-at="2">生活壓力未解<br>街頭動員加劇</span>
+      </div>
+    </section>
+  </div>
+  <svg class="paris-merge" viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true">
+    <path class="paris-court-line" d="M74 0V6Q74 16 84 16H140Q150 16 150 26V32"/>
+    <path class="paris-city-line" d="M226 0V6Q226 16 216 16H160Q150 16 150 26V32"/>
+    <path stroke="currentColor" d="M146 28 150 34 154 28"/>
+  </svg>
+  <div class="paris-note"><span data-at="0">實線為政治進程，虛線為社會背景</span><span data-at="1">實線為政治進程，虛線為社會背景</span><span data-at="2">政治危機與街頭壓力交會</span></div>
+  <div class="paris-event" aria-live="polite" aria-atomic="true">
+    <div data-at="0"><strong>5 月 5 日 · 三級會議開幕</strong>國王為籌錢召集教士、貴族與第三等級代表。誰的票算數，成了爭議焦點。</div>
+    <div data-at="1"><strong>6 月 17 日 · 國民議會成立</strong>第三等級代表宣布成立國民議會。籌錢的問題變成「誰能代表國民做決定？」</div>
+    <div data-at="2"><strong>7 月 14 日 · 攻占巴士底監獄</strong>國王撤換財政大臣後，巴黎局勢更加緊張。民眾為了取得火藥，攻向象徵王權的監獄。</div>
+  </div>
+  <div class="paris-nav" role="group" aria-label="沿時間軸推演">
+    <button class="btn" type="button" disabled>上一步</button>
+    <span class="tabular-nums" aria-live="polite">1 / 3</span>
+    <button class="btn" type="button">下一步</button>
+  </div>
+</figure>
+<script>
+(() => {
+  const root = document.getElementById('vl-paris');
+  const [prev, next] = root.querySelectorAll('button');
+  const step = root.querySelector('.tabular-nums');
+  function go(index) {
+    const active = [0, 1, 2].includes(index) ? index : 0;
+    root.dataset.month = String(active);
+    step.textContent = (active + 1) + ' / 3';
+    prev.disabled = active === 0;
+    next.disabled = active === 2;
+  }
+  function move(delta) {
+    const stage = Number(root.dataset.month) + delta;
+    go(stage);
+    window.openai?.setWidgetState?.({modelContent:{month:stage + 5},privateContent:{stage}})?.catch(() => {});
+  }
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  go(window.openai?.widgetState?.privateContent?.stage);
+  window.addEventListener('openai:set_globals', event => {
+    const globals = event.detail?.globals;
+    if (globals && 'widgetState' in globals) go(globals.widgetState?.privateContent?.stage);
+  });
+})();
+</script>

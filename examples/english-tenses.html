@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>現在完成式和過去簡單式怎麼選？ · Vibe Learning</title>
+<style>
+:root{color-scheme:light dark;--background:#fff;--page:#f2f5f8;--foreground:#14283d;--secondary:#435973;--border:#d2deea;--viz-series-1:#2861b3;--viz-series-2:#b45221;--tint:#e9f1ff;--chosen:#204a91}
+@media(prefers-color-scheme:dark){
+:root{--background:#18232f;--page:#111922;--foreground:#e7f0fb;--secondary:#b6c8dd;--border:#3a5067;--viz-series-1:#87b8fa;--viz-series-2:#ffae79;--tint:#223c5b;--chosen:#bcdaff}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--foreground);font:16px/1.6 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+main{max-width:810px;margin:0 auto;padding:clamp(18px,4vw,44px) clamp(12px,3vw,24px) 36px}
+header{display:flex;gap:10px;align-items:center;color:var(--viz-series-1);font-weight:650;letter-spacing:.015em}
+header small{margin-left:auto;font-weight:500;color:var(--secondary)}
+h1{font-size:clamp(1.35rem,4vw,2rem);line-height:1.4;margin:1rem 0 .4rem;text-wrap:balance}
+p{margin:0;color:var(--secondary);line-height:1.7;text-wrap:pretty}
+article{margin:1.25rem 0;padding:clamp(14px,3vw,28px);border:1px solid var(--border);border-radius:20px;background:var(--background);box-shadow:0 8px 30px #19293c08}
+figcaption{font-size:1.05em}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;padding:.55rem .9rem;background:var(--background);border:1px solid var(--border);font-size:.92em}
+button[aria-pressed=true],button:enabled:hover{background:var(--tint);color:var(--chosen);border-color:var(--viz-series-1)}
+button[aria-pressed=true]{font-weight:650}
+button:disabled{opacity:.5;cursor:default}
+summary{cursor:pointer;font-weight:550;padding:.85rem 0}
+summary::marker{color:var(--viz-series-1)}
+details{margin:0 .25rem}
+details p:first-of-type{font-weight:600;color:inherit;margin:.2rem 0 .3rem}
+[lang="en"]{font-family:Georgia,serif;letter-spacing:normal}h1 span{display:inline-block}summary span{color:var(--viz-series-1);font-size:.88em;margin-right:.6rem}
+@media(max-width:420px){body{font-size:15px}button{padding:.55rem .65rem}article{border-radius:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--tint)"/><path d="M6 8c4 0 7 1 10 4 3-3 6-4 10-4v13c-4 0-7 1-10 4-3-3-6-4-10-4zm10 4v13" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+Vibe Learning <small>英文文法</small>
+</header>
+<h1>現在完成式和<wbr><span>過去簡單式</span>怎麼選？</h1>
+<p>過去簡單式把事情放在已結束的時間裡。現在完成式可以把過去的事連到眼前的結果。</p>
+<article>
+<figure id="vl-keys" lang="zh-TW" data-scene="1" aria-labelledby="vl-key-title">
+  <style>
+    #vl-keys {
+      --past:var(--viz-series-1,#3b72c6);
+      --now:var(--viz-series-2,#b66228);
+      --rule:color-mix(in srgb,currentColor 22%,transparent);
+      --quiet:color-mix(in srgb,currentColor 75%,transparent);
+      --focus:var(--now);
+      margin:0; min-width:0; color:var(--foreground,inherit);
+      font-family:inherit; container-type:inline-size;
+    }
+    #vl-keys[data-scene="0"] { --focus:var(--past) }
+    #vl-keys .key-stage { position:relative; padding:1rem 0 .2rem }
+    #vl-keys .key-stage::before {
+      content:""; position:absolute; left:16%; right:16%; bottom:4.3rem;
+      border-top:3px solid var(--focus);
+    }
+    #vl-keys[data-scene="0"] .key-stage::before { border-top:2px dashed var(--rule) }
+    #vl-keys .key-points { display:grid; grid-template-columns:32% 36% 32%; align-items:end; position:relative }
+    #vl-keys .key-point { text-align:center; line-height:1.3 }
+    #vl-keys .key-point svg { width:min(92%,8.5rem); display:block; margin:0 auto .55rem }
+    #vl-keys .key-left { --tone:var(--past) }
+    #vl-keys .key-right { --tone:var(--now) }
+    #vl-keys .key-halo { fill:color-mix(in srgb,var(--tone) 12%,transparent) }
+    #vl-keys .key-pin {
+      display:block; width:.78rem; height:.78rem; margin:0 auto .55rem;
+      border:3px solid var(--tone); background:var(--background,Canvas);
+      box-sizing:border-box; border-radius:50%;
+    }
+    #vl-keys[data-scene="0"] .key-left .key-pin, #vl-keys:not([data-scene="0"]) .key-right .key-pin {
+      background:var(--tone); box-shadow:0 0 0 .34rem color-mix(in srgb,var(--tone) 17%,transparent)
+    }
+    #vl-keys .key-time { display:grid; height:3.1rem; align-content:start; gap:.18rem }
+    #vl-keys .key-time small { font-size:.88em; color:var(--quiet) }
+    #vl-keys .key-link { align-self:end; text-align:center; margin-bottom:4.95rem; align-content:end; line-height:1.5; font-size:.9em }
+    #vl-keys .key-link strong { font-weight:550 }
+    #vl-keys .key-link::after { content:"→"; display:block; font-size:1.6em; line-height:1; color:var(--focus) }
+    #vl-keys[data-scene="0"] .key-link::after { content:"?" }
+    #vl-keys .key-rule { border-top:1px solid var(--rule); padding:.9rem 0 .88rem; text-align:center }
+    #vl-keys .key-example { font:500 clamp(1.13rem,4.4cqi,1.65rem)/1.48 Georgia,serif; text-wrap:balance }
+    #vl-keys .key-example b { font-weight:600; box-shadow:inset 0 -.35em color-mix(in srgb,var(--focus) 24%,transparent) }
+    #vl-keys .key-caption { margin-top:.5rem; line-height:1.6; text-wrap:balance }
+    #vl-keys .key-caption strong { font-weight:600 }
+    #vl-keys .key-choices { display:flex; flex-wrap:wrap; gap:.45rem; justify-content:center }
+    #vl-keys [data-show] { display:none }
+    #vl-keys[data-scene="0"] [data-show~="0"], #vl-keys[data-scene="1"] [data-show~="1"], #vl-keys[data-scene="2"] [data-show~="2"] { display:revert }
+    #vl-keys[data-scene="0"] .key-right { --tone:var(--quiet) }
+    #vl-keys .key-time b { font-weight:550 }
+    @container (max-width:370px) {
+      #vl-keys .key-time small { font-size:.82em }
+      #vl-keys .key-link { font-size:.84em }
+    }
+  </style>
+  <figcaption id="vl-key-title"><strong>同一串鑰匙，說的是哪個時間？</strong></figcaption>
+  <div class="key-stage">
+    <div class="key-points">
+      <div class="key-point key-left">
+        <svg viewBox="0 0 136 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <circle class="key-halo" stroke="none" cx="68" cy="49" r="45"/>
+          <path stroke="var(--past)" d="M43 16l-6 10m25-12-6 10M27 53l-8-2m11-10-5-5m3 27-7 2"/>
+          <g transform="rotate(23 68 54)">
+            <circle cx="48" cy="54" r="18" fill="var(--background,Canvas)"/>
+            <path d="M65 47h40l8 7-7 7h-7v-6h-7v6h-8v-6h-6v6H65" fill="var(--background,Canvas)"/>
+            <circle cx="43" cy="54" r="4.5" stroke="var(--past)"/>
+            <path d="M66 51h36" stroke="var(--past)"/>
+          </g>
+          <path d="M30 87h76m5 0h7" stroke="var(--past)"/>
+        </svg>
+        <span class="key-pin"></span>
+        <div class="key-time"><b data-show="0">昨天</b><b data-show="1 2">先前</b><small>弄丟鑰匙</small></div>
+      </div>
+      <div class="key-link">
+        <strong data-show="0">只說昨天的事</strong>
+        <strong data-show="1">結果延續至今</strong>
+        <strong data-show="2">結果變了</strong>
+      </div>
+      <div class="key-point key-right">
+        <svg viewBox="0 0 136 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round">
+          <circle class="key-halo" stroke="none" cx="68" cy="49" r="45"/>
+          <path d="M26 88h84M42 88V18h52v70M48 88V24h40v64"/>
+          <g data-show="0">
+            <path d="M60 46c0-13 19-13 19-1 0 7-10 6-10 14M69 66v1" stroke-width="3.6"/>
+          </g>
+          <g data-show="1">
+            <rect x="55" y="46" width="26" height="21" rx="4" stroke="var(--now)" fill="var(--background,Canvas)"/>
+            <path d="M60 46v-5a8 8 0 0 1 16 0v5M68 55v5" stroke="var(--now)" stroke-width="3"/>
+            <path d="M102 40l6-6m-6 30 6 6m-5-18h10" stroke="var(--now)"/>
+          </g>
+          <g data-show="2">
+            <path d="M48 24 77 33v60l-29-5Z" fill="var(--background,Canvas)"/>
+            <path d="M70 59v4M84 45l6 6 14-17" stroke="var(--now)" stroke-width="3.5"/>
+          </g>
+        </svg>
+        <span class="key-pin"></span>
+        <div class="key-time"><b>現在</b><small data-show="0">找回了嗎？</small><small data-show="1">進不了門</small><small data-show="2">可以開門了</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="key-rule" aria-live="polite" aria-atomic="true">
+    <div data-show="0">
+      <div class="key-example" lang="en">I <b>lost</b> my keys yesterday.</div>
+      <div class="key-caption"><strong>過去簡單式</strong>　昨天弄丟了。後來有沒有找到，這句沒說。</div>
+    </div>
+    <div data-show="1">
+      <div class="key-example" lang="en">I<b>’ve lost</b> my keys.</div>
+      <div class="key-caption"><strong>現在完成式</strong>　弄丟的動作已結束，眼前的困擾還在。</div>
+    </div>
+    <div data-show="2">
+      <div class="key-example" lang="en">I<b>’ve found</b> my keys!</div>
+      <div class="key-caption"><strong>現在完成式</strong>　找到了！此刻鑰匙在我手上。</div>
+    </div>
+  </div>
+  <div class="key-choices" role="group" aria-label="選擇說話情境">
+    <button class="btn" type="button" aria-pressed="false">說昨天</button>
+    <button class="btn" type="button" aria-pressed="true">說現在</button>
+    <button class="btn" type="button" aria-pressed="false">找回以後</button>
+  </div>
+</figure>
+<script>
+(() => {
+  const root = document.getElementById('vl-keys');
+  const buttons = [...root.querySelectorAll('button')];
+  function show(index) {
+    const active = [0, 1, 2].includes(index) ? index : 1;
+    root.dataset.scene = String(active);
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === active)));
+  }
+  function restore(state) { show(state?.privateContent?.scene); }
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals', event => {
+    const globals = event.detail?.globals;
+    if (globals && 'widgetState' in globals) restore(globals.widgetState);
+  });
+  buttons.forEach((button, scene) => button.addEventListener('click', () => {
+    show(scene);
+    window.openai?.setWidgetState?.({modelContent:{situation:button.textContent},privateContent:{scene}})?.catch(() => {});
+  }));
+})();
+</script>
+</article>
+<details><summary><span>換你想想</span>昨天丟了鑰匙，但現在已經找到了。怎麼把兩件事說清楚？</summary>
+<p lang="en">I lost my keys yesterday, but I’ve found them now.</p><p>前半句用 yesterday 定位已結束的時間，後半句強調現在又有鑰匙了。現在完成式也能談經驗或延續至今的狀態。</p></details>
+</main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vibe Learning"
+  short_description: "第一輪就用圖解教懂觀念，透過逐步推演、對照和複述找出盲點。"
+  default_prompt: "請用 $vibe-learning 教我現在完成式和過去簡單式的差別。"
