@@ -41,7 +41,7 @@ Vibe Learning <small>英文文法</small>
 <h1>現在完成式和<wbr><span>過去簡單式</span>怎麼選？</h1>
 <p>過去簡單式把事情放在已結束的時間裡。現在完成式可以把過去的事連到眼前的結果。</p>
 <article>
-<figure id="vl-keys" lang="zh-TW" data-scene="1" aria-labelledby="vl-key-title">
+<figure id="vl-keys" lang="zh-TW" data-scene="0" aria-labelledby="vl-key-title">
   <style>
     #vl-keys {
       --past:var(--viz-series-1,#3b72c6);
@@ -84,7 +84,8 @@ Vibe Learning <small>英文文法</small>
     #vl-keys .key-example b { font-weight:600; box-shadow:inset 0 -.35em color-mix(in srgb,var(--focus) 24%,transparent) }
     #vl-keys .key-caption { margin-top:.5rem; line-height:1.6; text-wrap:balance }
     #vl-keys .key-caption strong { font-weight:600 }
-    #vl-keys .key-choices { display:flex; flex-wrap:wrap; gap:.45rem; justify-content:center }
+    #vl-keys .step-next { display:block; width:100%; min-height:56px; margin:1.1rem 0 .3rem; border:0; border-radius:12px; background:#204a91; color:#fff; font-size:1.1rem; font-weight:550 }
+    #vl-keys .step-prev { display:block; margin:0 auto; border:0; background:transparent; color:var(--secondary); font-size:.88rem }
     #vl-keys [data-show] { display:none }
     #vl-keys[data-scene="0"] [data-show~="0"], #vl-keys[data-scene="1"] [data-show~="1"], #vl-keys[data-scene="2"] [data-show~="2"] { display:revert }
     #vl-keys[data-scene="0"] .key-right { --tone:var(--quiet) }
@@ -153,31 +154,24 @@ Vibe Learning <small>英文文法</small>
       <div class="key-caption"><strong>現在完成式</strong>　找到了！此刻鑰匙在我手上。</div>
     </div>
   </div>
-  <div class="key-choices" role="group" aria-label="選擇說話情境">
-    <button class="btn" type="button" aria-pressed="false">說昨天</button>
-    <button class="btn" type="button" aria-pressed="true">說現在</button>
-    <button class="btn" type="button" aria-pressed="false">找回以後</button>
-  </div>
+  <button class="step-next" type="button"></button>
+  <button class="step-prev" type="button">回上一步</button>
 </figure>
 <script>
 (() => {
   const root = document.getElementById('vl-keys');
-  const buttons = [...root.querySelectorAll('button')];
-  function show(index) {
-    const active = [0, 1, 2].includes(index) ? index : 1;
-    root.dataset.scene = String(active);
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === active)));
+  const next = root.querySelector('.step-next');
+  const prev = root.querySelector('.step-prev');
+  const total = 3;
+  let page = 0;
+  function show() {
+    root.dataset.scene = String(page);
+    next.textContent = page === total - 1 ? '看完了，重看一次' : `下一步（${page + 1}／${total}）`;
+    prev.style.visibility = page === 0 ? 'hidden' : 'visible';
   }
-  function restore(state) { show(state?.privateContent?.scene); }
-  restore(window.openai?.widgetState);
-  window.addEventListener('openai:set_globals', event => {
-    const globals = event.detail?.globals;
-    if (globals && 'widgetState' in globals) restore(globals.widgetState);
-  });
-  buttons.forEach((button, scene) => button.addEventListener('click', () => {
-    show(scene);
-    window.openai?.setWidgetState?.({modelContent:{situation:button.textContent},privateContent:{scene}})?.catch(() => {});
-  }));
+  next.addEventListener('click', () => { page = (page + 1) % total; show(); });
+  prev.addEventListener('click', () => { if (page > 0) { page -= 1; show(); } });
+  show();
 })();
 </script>
 </article>

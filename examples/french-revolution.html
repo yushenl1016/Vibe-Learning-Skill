@@ -66,7 +66,8 @@ Vibe Learning <small>世界歷史</small>
     #vl-paris .paris-court-line { stroke:var(--court) }
     #vl-paris .paris-event { text-align:center; min-height:5.3rem; display:grid; align-items:center; text-wrap:balance }
     #vl-paris .paris-event strong { display:block; font-size:1.1em; margin-bottom:.25rem }
-    #vl-paris .paris-nav { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; align-items:center; margin-top:.7rem; padding-top:.8rem; border-top:1px solid var(--rule) }
+    #vl-paris .step-next { display:block; width:100%; min-height:56px; margin:1.1rem 0 .3rem; border:0; border-radius:12px; background:#204a91; color:#fff; font-size:1.1rem; font-weight:550 }
+    #vl-paris .step-prev { display:block; margin:0 auto; border:0; background:transparent; color:var(--secondary); font-size:.88rem }
     #vl-paris [data-at] { display:none }
     #vl-paris[data-month="0"] [data-at="0"], #vl-paris[data-month="1"] [data-at="1"], #vl-paris[data-month="2"] [data-at="2"] { display:revert }
     #vl-paris:not([data-month="2"]) .paris-city-line { stroke-dasharray:4 5; opacity:.55 }
@@ -118,36 +119,24 @@ Vibe Learning <small>世界歷史</small>
     <div data-at="1"><strong>6 月 17 日 · 國民議會成立</strong>第三等級代表宣布成立國民議會。籌錢的問題變成「誰能代表國民做決定？」</div>
     <div data-at="2"><strong>7 月 14 日 · 攻占巴士底監獄</strong>國王撤換財政大臣後，巴黎局勢更加緊張。民眾為了取得火藥，攻向象徵王權的監獄。</div>
   </div>
-  <div class="paris-nav" role="group" aria-label="沿時間軸推演">
-    <button class="btn" type="button" disabled>上一步</button>
-    <span class="tabular-nums" aria-live="polite">1 / 3</span>
-    <button class="btn" type="button">下一步</button>
-  </div>
+  <button class="step-next" type="button"></button>
+  <button class="step-prev" type="button">回上一步</button>
 </figure>
 <script>
 (() => {
   const root = document.getElementById('vl-paris');
-  const [prev, next] = root.querySelectorAll('button');
-  const step = root.querySelector('.tabular-nums');
-  function go(index) {
-    const active = [0, 1, 2].includes(index) ? index : 0;
-    root.dataset.month = String(active);
-    step.textContent = (active + 1) + ' / 3';
-    prev.disabled = active === 0;
-    next.disabled = active === 2;
+  const next = root.querySelector('.step-next');
+  const prev = root.querySelector('.step-prev');
+  const total = 3;
+  let page = 0;
+  function show() {
+    root.dataset.month = String(page);
+    next.textContent = page === total - 1 ? '看完了，重看一次' : `下一步（${page + 1}／${total}）`;
+    prev.style.visibility = page === 0 ? 'hidden' : 'visible';
   }
-  function move(delta) {
-    const stage = Number(root.dataset.month) + delta;
-    go(stage);
-    window.openai?.setWidgetState?.({modelContent:{month:stage + 5},privateContent:{stage}})?.catch(() => {});
-  }
-  prev.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
-  go(window.openai?.widgetState?.privateContent?.stage);
-  window.addEventListener('openai:set_globals', event => {
-    const globals = event.detail?.globals;
-    if (globals && 'widgetState' in globals) go(globals.widgetState?.privateContent?.stage);
-  });
+  next.addEventListener('click', () => { page = (page + 1) % total; show(); });
+  prev.addEventListener('click', () => { if (page > 0) { page -= 1; show(); } });
+  show();
 })();
 </script>
 </article>
